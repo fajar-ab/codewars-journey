@@ -3,10 +3,5 @@
 # Link  : https://www.codewars.com/kata/558ee8415872565824000007
 
 
-def is_divisible(*arr):
-    if not arr:
-        return True
-
-    n, *other = arr
-
-    return all(n % i == 0 for i in other)
+def is_divisible(n, *args):
+    return all(n % a == 0 for a in args)
