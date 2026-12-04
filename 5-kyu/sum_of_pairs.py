@@ -4,12 +4,10 @@
 
 
 def sum_pairs(ints, s):
-    values = set()
+    seen = set()
 
     for number in ints:
-        target = s - number
+        if (complement := s - number) in seen:
+            return [complement, number]
 
-        if target in values:
-            return [target, number]
-
-        values.add(number)
+        seen.add(number)
